@@ -34,7 +34,7 @@ def _classify_cell_color(bgr: np.ndarray) -> int:
 essential_min_cells = 9  # at least a 3x3 maze
 
 
-def imageToGrid(path: str, save_debug: bool = True, debug_path: str | None = None) -> list:
+def imageToGrid(path: str, save_debug: bool = False, debug_path: str | None = None) -> list:
     """
     Detect an N x N maze from the image and return a 2D list of ints with:
       0 = path (white), 1 = wall (grey), 2 = goal (orange)
