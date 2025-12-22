@@ -1,7 +1,7 @@
 from pydobotplus import Dobot
 
-CELL_SIZE_X = 6
-CELL_SIZE_Y = 6
+CELL_SIZE_X = 6.12
+CELL_SIZE_Y = 8.74
 UP_Z = -55
 DOWN_Z = -55
 STARTING_POS = [283.44,85.77,-59.5]
