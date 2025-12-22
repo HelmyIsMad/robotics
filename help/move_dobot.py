@@ -1,11 +1,14 @@
 from pydobotplus import Dobot
 
-CELL_SIZE_X = 6.12
-CELL_SIZE_Y = 8.74
+CELL_SIZE_X = 6.74
+CELL_SIZE_Y = 7.88
 UP_Z = -55
-DOWN_Z = -55
-STARTING_POS = [283.44,85.77,-59.5]
-CONNECTION_COM = 8
+DOWN_Z = -60.2
+STARTING_POS = [
+    284.89, 
+    82.68,
+]
+CONNECTION_COM = 3
 
 def connectDobot() -> Dobot:
     try:
@@ -19,8 +22,9 @@ def move(dobot: Dobot, x, y, z):
 
 def moveDobot(solutionPath) -> None:
     dobot = connectDobot()
+    dobot.speed(100, 200)
     
-    move(dobot, 250, 0, 30)
+    move(dobot, 200, 0, 30)
     dobot.home()
     
     move(dobot, STARTING_POS[0] , STARTING_POS[1] , UP_Z)
@@ -32,3 +36,13 @@ def moveDobot(solutionPath) -> None:
         move(dobot, x, y, DOWN_Z)
         move(dobot, x, y, UP_Z)
         move(dobot, x, y, DOWN_Z)
+
+    move(dobot, 200, 0, 30)
+
+if __name__ == "__main__":
+    import os
+    import subprocess
+    path = os.path.abspath(__file__)
+    dir_path = os.path.dirname(os.path.dirname(path))
+    
+    subprocess.run(["python", os.path.join(dir_path, "main.py")])

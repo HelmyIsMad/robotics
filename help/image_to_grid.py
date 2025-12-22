@@ -375,3 +375,11 @@ def imageToGrid(path: str, save_debug: bool = False, debug_path: str | None = No
         cv2.imwrite(debug_path, debug_img)
 
     return grid
+
+if __name__ == "__main__":
+    import os
+    import subprocess
+    path = os.path.abspath(__file__)
+    dir_path = os.path.dirname(os.path.dirname(path))
+    
+    subprocess.run(["python", os.path.join(dir_path, "main.py")])

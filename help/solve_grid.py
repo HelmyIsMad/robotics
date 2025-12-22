@@ -113,3 +113,11 @@ def SolveGrid(grid, start=None):
 
     # No path
     return []
+
+if __name__ == "__main__":
+    import os
+    import subprocess
+    path = os.path.abspath(__file__)
+    dir_path = os.path.dirname(os.path.dirname(path))
+    
+    subprocess.run(["python", os.path.join(dir_path, "main.py")])
