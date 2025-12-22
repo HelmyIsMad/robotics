@@ -3,13 +3,15 @@ def main():
     from help.solve_grid import SolveGrid
     from help.move_dobot import moveDobot
 
-    IMAGE_PATH = "maze2.png"
+    IMAGE_PATH = "maze3.png"
 
     grid = imageToGrid(
         IMAGE_PATH,
         # save_debug=True
     )
+    print(*grid, sep='\n')
     solution = SolveGrid(grid)
+    print(*solution, sep='\n')
 
     moveDobot(solution)
 
