@@ -9,7 +9,7 @@ def main():
         IMAGE_PATH,
         # save_debug=True
     )
-    print(*grid, sep='\n')
+    # print(*grid, sep='\n')
     solution = SolveGrid(grid)
     print(*solution, sep='\n')
 

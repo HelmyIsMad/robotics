@@ -1,4 +1,4 @@
-import heapq
+from collections import deque
 
 # Coordinate is represented as a tuple (row, col)
 
@@ -31,7 +31,7 @@ def _manhattan(a, b):
 
 def SolveGrid(grid, start=None):
     """
-    Solve the maze grid using A* and return a list of (row, col) coordinates from start to goal.
+    Solve the maze grid using BFS and return a list of (row, col) coordinates from start to goal.
 
     Grid values:
       0 = path (walkable)
@@ -78,40 +78,29 @@ def SolveGrid(grid, start=None):
     if grid[start[0]][start[1]] == 1:
         return []
 
-    # Heuristic: min Manhattan distance to any goal
-    def h(pos):
-        return min(_manhattan(pos, g) for g in goals)
-
-    open_heap = []  # (f, node)
-    heapq.heappush(open_heap, (h(start), start))
-
-    came_from = {}
-    g_score = {start: 0}
-
-    in_open = {start}
-
-    while open_heap:
-        _, current = heapq.heappop(open_heap)
-        if current in in_open:
-            in_open.remove(current)
-
+    # BFS implementation
+    queue = deque()
+    queue.append(start)
+    
+    # Track visited nodes and their parent for path reconstruction
+    came_from = {start: None}
+    
+    while queue:
+        current = queue.popleft()
+        
         # If current is a goal, reconstruct path
         if grid[current[0]][current[1]] == 2:
             return _reconstruct_path(came_from, current)
-
+        
         for nr, nc in _neighbors(current[0], current[1], rows, cols):
             if grid[nr][nc] == 1:
                 continue  # wall
-            tentative_g = g_score[current] + 1
-            if tentative_g < g_score.get((nr, nc), 1_000_000_000):
+                
+            if (nr, nc) not in came_from:
                 came_from[(nr, nc)] = current
-                g_score[(nr, nc)] = tentative_g
-                f = tentative_g + h((nr, nc))
-                if (nr, nc) not in in_open:
-                    heapq.heappush(open_heap, (f, (nr, nc)))
-                    in_open.add((nr, nc))
-
-    # No path
+                queue.append((nr, nc))
+    
+    # No path found
     return []
 
 if __name__ == "__main__":

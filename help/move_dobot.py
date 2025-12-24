@@ -2,13 +2,13 @@ from pydobotplus import Dobot
 
 CELL_SIZE_X = 6.74
 CELL_SIZE_Y = 7.88
-UP_Z = -55
 DOWN_Z = -60.2
+UP_Z = DOWN_Z + 0.5
 STARTING_POS = [
     284.89, 
     82.68,
 ]
-CONNECTION_COM = 3
+CONNECTION_COM = 4
 
 def connectDobot() -> Dobot:
     try:
